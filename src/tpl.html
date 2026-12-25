@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>こぼれる水</title>
+<meta name="description" content="つんとつつくとコップが倒れて水が広がる、3D物理シミュレーション。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="こぼれる水">
+<meta property="og:description" content="つんとつつくとコップが倒れて水が広がる、3D物理シミュレーション。">
+<meta property="og:url" content="https://sorafjah.github.io/mizukoboshi/">
+<meta property="og:image" content="https://sorafjah.github.io/mizukoboshi/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#cdc8c3;color:#2b2622;font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;height:100dvh}
+#stage{position:relative;flex:1;min-height:0;min-width:0}
+canvas{position:absolute;inset:0;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#load{position:absolute;inset:0;display:grid;place-items:center}
+#panel{background:#fbf9f6;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px}
+button{font:inherit;font-size:15px;min-height:46px;border:1px solid #cfc6bc;border-radius:10px;background:#fff;color:inherit;padding:0 14px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+button:focus-visible,input:focus-visible{outline:3px solid #1c6f8f;outline-offset:2px}
+#play{flex:1;background:#176180;border-color:#176180;color:#fff;font-weight:700;font-size:17px}
+#sl{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+label{display:block;font-size:13px}label span{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}output{color:#6b5f54}
+input{width:100%;height:32px;margin:0;accent-color:#176180;touch-action:pan-y}
+#fold{min-height:44px;border:0;background:none;font-size:13px;color:#5b5047;padding:0;margin:-6px 0 -8px}
+.fold #sl{display:none}
+@media(max-width:360px){button{font-size:13px;padding:0 9px}#play{font-size:15px}}
+@media(orientation:landscape) and (min-width:640px){body{flex-direction:row}#panel{width:270px;overflow:auto;padding:18px;gap:14px}#sl{grid-template-columns:1fr;gap:12px}.row{flex-wrap:wrap}#play{flex:1 0 100%}.row button{flex:1}#fold{display:none}.fold #sl{display:grid}}
+</style></head><body>
+<div id="stage"><div id="load">水をくんでいます…</div></div>
+<div id="panel">
+<div class="row"><button id="play">▶ 再生</button><button id="reset">最初から</button><button id="view">視点を戻す</button></div>
+<div id="sl">
+<label><span>つつく強さ <output id="push_"></output></span><input id="push" type="range" min="1.2" max="7" step=".1" value="3"></label>
+<label><span>水の量 <output id="fill_"></output></span><input id="fill" type="range" min=".3" max=".95" step=".05" value=".75"></label>
+<label><span>飛び散り <output id="splash_"></output></span><input id="splash" type="range" min="0" max="1" step=".05" value=".45"></label>
+<label><span>再生の速さ <output id="speed_"></output></span><input id="speed" type="range" min=".1" max="1" step=".05" value=".5"></label>
+</div>
+<button id="fold" aria-expanded="true">調整をとじる</button>
+</div>
+<script type="module">/*JS*/</script>
+</body></html>
